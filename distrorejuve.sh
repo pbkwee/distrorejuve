@@ -84,6 +84,8 @@ DEBIAN_CURRENT="bookworm trixie"
 # also DEBIAN_FRONTEND=noninteractive ?
 export DEBIAN_FRONTEND=noninteractive
 export APT_LISTCHANGES_FRONTEND=none
+export APT_LISTBUGS_FRONTEND=none
+export NEEDRESTART_SUSPEND=1
 # ucf manages some configurations independently of dpkg; honour an explicit keep-old policy.
 if [ -z "${UCF_FORCE_CONFFOLD:-}" ]; then
   export UCF_FORCE_CONFFNEW="${UCF_FORCE_CONFFNEW:-1}"
@@ -1031,6 +1033,7 @@ function upgrade_panel_check_tool() {
 function upgrade_panel_run_tool() (
   # The vendor owns conffile policy, prompts and recovery; do not impose our generic defaults.
   unset UCF_FORCE_CONFFNEW UCF_FORCE_CONFFMISS UCF_FORCE_CONFFOLD DEBIAN_FRONTEND APT_LISTCHANGES_FRONTEND
+  unset APT_LISTBUGS_FRONTEND NEEDRESTART_SUSPEND
   "$@"
 )
 

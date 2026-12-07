@@ -28,6 +28,10 @@ External tool settings keep their names, including `PATH`, `HOME`, locale and Ba
 variables, `DEBIAN_FRONTEND`, `APT_CONFIG`, `APT_LISTCHANGES_FRONTEND`, `DPKG_*`,
 `UCF_*`, `SYSTEMD_*` and `NO_COLOR`.
 
+For generic APT upgrades, distrorejuve sets `APT_LISTBUGS_FRONTEND=none` to skip
+Debian bug checks and `NEEDRESTART_SUSPEND=1` to skip the post-install service
+restart check. Vendor panel tools run with both variables unset.
+
 ## RPM migration script setup
 
 Set `DR_RPM_MIGRATION_SCRIPT` to the absolute path of the vendor script you downloaded

@@ -5664,6 +5664,10 @@ function upgrade_finish_run() {
     else cleanup="$cleanup${cleanup:+; }cleanup deferred (see detailed log)"; fi
   fi
   printf 'dss:stage: Outcome: release %s; packages %s; services %s.\n' "$release" "$packages" "$service_summary" >&2
+  if [ -n "${NEEDRESTART_SUSPEND:-}" ] && [ -x /usr/sbin/needrestart ]; then
+    echo 'dss:warn: Restart follow-up: the APT needrestart hook was suspended. Run sudo needrestart -r l after package work is complete.' >&2
+    echo 'dss:warn: Restart the listed services and schedule a reboot if the scan calls for one.' >&2
+  fi
   if [ -n "$findings" ] && [ -n "$directory" ]; then
     if ! upgrade_php_runtime_write_review "$findings" "$directory" "$web_failed"; then
       echo 'dss:error: Cannot save the current configuration review report; see the findings above.' >&2

@@ -30,7 +30,10 @@ variables, `DEBIAN_FRONTEND`, `APT_CONFIG`, `APT_LISTCHANGES_FRONTEND`, `DPKG_*`
 
 For generic APT upgrades, distrorejuve sets `APT_LISTBUGS_FRONTEND=none` to skip
 Debian bug checks and `NEEDRESTART_SUSPEND=1` to skip the post-install service
-restart check. Vendor panel tools run with both variables unset.
+restart check. If needrestart is installed, the final outcome prompts you to run
+`sudo needrestart -r l` after package work is complete. Restart the listed
+services and schedule a reboot if the scan calls for one. Vendor panel tools
+run with both variables unset.
 
 ## RPM migration script setup
 
